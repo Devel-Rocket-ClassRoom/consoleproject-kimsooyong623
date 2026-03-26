@@ -11,6 +11,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using static ConsoleTest.DungeonGame;
+using System.Text.Json;
 
 namespace ConsoleTest
 {
@@ -67,7 +68,7 @@ namespace ConsoleTest
                         map.map[PR, PC] = 'P';
                         break;
                 }
-                 map.map[PR, PC] = 'P';
+                map.map[PR, PC] = 'P';
 
 
 
@@ -76,7 +77,7 @@ namespace ConsoleTest
             }
         }
     }
-    
+
 
 
 
@@ -223,13 +224,34 @@ namespace ConsoleTest
         }
         static void Main(string[] args)
         {
+            //Map map = new Map();
+            //DungeonGame game = new DungeonGame();
+            //game.PlayGame(map, 10);
             Map map = new Map();
-            DungeonGame game = new DungeonGame();
-            game.PlayGame(map, 10);
+            string folderPath = "./GameData";
+            string filePath = Path.Combine(folderPath, "data.json");
+
+            if(!Directory.Exists(folderPath))
+                Directory.CreateDirectory(folderPath);
+
+            string result = JsonSerializer.Serialize(m
+                , new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(filePath, result );
+
+            Console.WriteLine("Json으로 변환된 문자열: \n" + result);
+            Console.ReadLine();
+
+            string s = File.ReadAllText(filePath);
+            Monster mm = JsonSerializer.Deserialize<Monster>(s);
+                
+            
+
         }
     }
 }
-        
+
+
+
 
 
 
